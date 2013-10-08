@@ -41,7 +41,6 @@ with your own choice of editors.
     [merge]
         log = true
         tool = vimdiff
-        ff = no
     [core]
         editor = vim
     [alias]
