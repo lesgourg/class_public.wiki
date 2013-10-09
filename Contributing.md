@@ -59,7 +59,7 @@ with your own choice of editors.
 You are now ready to clone the public repository locally, by going
 into a suitable folder, and do
 
-    $ git clone https://username@github.com/lesgourgn/class_public.git class
+    $ git clone https://username@github.com/lesgourg/class_public.git class
 
 where username is your Github account name. You should be asked your
 Github password too. Then, go to the just created directory:
