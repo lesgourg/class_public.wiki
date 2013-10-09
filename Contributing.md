@@ -149,3 +149,5 @@ main code, to make it available to all.
 
 Jesus Torrado: can you write a paragraph here to explain how it is
 done, for the pull-request ?
+
+Miguel Zumalacarregui: should I then upload my modified versions on a separate repo (e.g. in miguelzuma/class_whatever)? 
