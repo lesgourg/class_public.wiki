@@ -5,7 +5,7 @@ Setting up git locally
 Whether you are familiar with git or not, this section will explain
 you how to set up git and work with the CLASS code locally. If you
 already have git and know how to use it, skip to
-[configuration][Configuration].
+[[the preferred configuration | #Git Configuration]].
 
 ### Basic
 
@@ -22,9 +22,7 @@ need a central server, with authentification and so on. We chose
 on your machine to work well with this site.
 
 
-### Configuration
-
-Your first need a Github account. This is a free process, so go ahead.
+### Git Configuration
 
 As it is often the case, there is a hidden file in your home called
 `~/.gitconfig` that holds all the options you want to use when working
@@ -54,7 +52,28 @@ with your own choice of editors.
 
 
 
-### Cloning the repository
+Setting up CLASS locally
+----------------------------
+
+
+### Two ways of interacting with the code
+
+There are two ways of participating to CLASS development. The first one, that involves Github, is *more suited if you will want to create large modifications*, with several commits, and allow us to incorporate it into the main code.
+
+If your goal is instead to *work on your own project*, using CLASS, and its updates, and *from time to time committing a small modification*, you can use the other method, that do not require Github to start with. It makes communicating a modification slightly more cumbersome, but still manageable. 
+
+
+***
+
+
+### A) Forking the repository on Github
+
+For the first solution to work, you will need a Github account. It is free under certain restrictions. 
+- For free, you will have the possibility to create 5 public repositories, but no private ones.
+- If you are a (PhD)-student, you can send them a nice e-mail, and you will also be able to create a few private repositories as well.
+
+
+### B) Cloning the repository locally
 
 You are now ready to clone the public repository locally, by going
 into a suitable folder, and do
@@ -72,11 +91,15 @@ As you can see, you are only following the master branch, as intended.
 
 
 
-Developing your version of CLASS
---------------------------------
+***
 
+Developing modifications to CLASS
+-----------------------------------
 
 ### Starting
+
+Whether you chose to fork from Github or to clone directly locally, you should have in 
+any case a local copy of the code, containing only the `master` branch.
 
 There exist on the private repository a `devel` branch, that is used
 internally to develop the code. The policy is that modifications are
@@ -141,13 +164,59 @@ You can then checkout your branch, and merge the master.
     $ git merge master
 
 
-### Sending us the modification
+
+Sending us modifications
+--------------------------
 
 If you - or we - think that the work you have done might benefit more
 persons than just you, we would like to be able to merge it into the
 main code, to make it available to all.
 
-Jesus Torrado: can you write a paragraph here to explain how it is
-done, for the pull-request ?
+Below are the details on how to do this depending on your choice in the previous paragraphs.
 
-Miguel Zumalacarregui: should I then upload my modified versions on a separate repo (e.g. in miguelzuma/class_whatever)? 
+
+### A) If you forked the project on Github
+
+All the changes you made were committed to your `origin` remote repository. 
+You want to now push these changes to the `upstream` repository, *i.e.* to the main 
+class repository.
+
+For this, **Jesus, I am still needing your input :)**
+
+### B) If you are working only locally
+
+There are two possible cases, depending on how massive your modification is.
+
+#### Small Modification
+
+If you only created a few new commits compared to the cloned version, you can then simply create a patch for each commit, and send these patches by e-mail.
+
+As an example, you modified master, and your first commit sha1 code is xxxx. You then committed two additional small modifications.
+
+    $ git format-patch xxxx
+
+This will create three files, `0001-first-commit-message.patch`, `0002-second-commit.patch`, `0003-third-commit.patch`. You can send these three files to Julien, that will then merge these into the development branch, to appear on the `master` branch on the next main release.
+
+#### Substantial Modification
+
+If your work was more substantial, but its logic is straightforward (*for instance, implementing a generic type of modified gravity*), it would be nicer to squash your commits into just one, and then create a single patch out of this.
+
+To this end, assuming your modification is based on the commit yyyy (so a commit on master, of the base code, one before the xxxx of the previous example), and that you developed on your `master` branch, do the following:
+
+   $ git branch tempsquash yyyy
+   $ git checkout tempsquash
+   $ git merge --squash master
+   $ git commit
+(for such a huge modification, I strongly encourage you to use a short and powerful first-line message, and a thorough description underneath)
+   $ git format-patch master
+
+This will create the file `0001-my-short-and-powerful-first-line-message.patch`. Send it to us, please !
+
+
+***
+***
+
+## Questions
+
+Miguel Zumalacarregui: 
+- should I then upload my modified versions on a separate repo (e.g. in miguelzuma/class_whatever)? **this should be answered, now, no ? (Benjamin)**
