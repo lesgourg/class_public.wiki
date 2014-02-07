@@ -215,6 +215,3 @@ This will create the file `0001-my-short-and-powerful-first-line-message.patch`.
 ***
 
 ## Questions
-
-Miguel Zumalacarregui: 
-- should I then upload my modified versions on a separate repo (e.g. in miguelzuma/class_whatever)? **this should be answered, now, no ? (Benjamin)**
