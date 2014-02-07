@@ -3,9 +3,7 @@ Setting up git locally
 
 
 Whether you are familiar with git or not, this section will explain
-you how to set up git and work with the CLASS code locally. If you
-already have git and know how to use it, skip to
-[[the preferred configuration | #Git Configuration]].
+you how to set up git and work with the CLASS code locally.
 
 ### Basic
 
