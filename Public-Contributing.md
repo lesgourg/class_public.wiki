@@ -47,6 +47,8 @@ with your own choice of editors.
         ci = commit
         tree = log --decorate --graph --date=relative --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(cyan)<%an>%Creset' master
         tree-clean = log --oneline --decorate --graph --first-parent --date=relative --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(cyan)<%an>%Creset' master
+    [branch]
+        autosetuprebase = remote
 
 
 
@@ -56,9 +58,17 @@ Setting up CLASS locally
 
 ### Two ways of interacting with the code
 
-There are two ways of participating to CLASS development. The first one, that involves Github, is *more suited if you will want to create large modifications*, with several commits, and allow us to incorporate it into the main code.
+There are two ways of participating to CLASS development. The first one, that involves Github, is **more suited if you will want to create large modifications**, with several commits, and allow us to incorporate it into the main code.
 
 If your goal is instead to *work on your own project*, using CLASS, and its updates, and *from time to time committing a small modification*, you can use the other method, that do not require Github to start with. It makes communicating a modification slightly more cumbersome, but still manageable. 
+
+In any case, try to keep as much as possible in mind these guidelines:
+
+- **one branch** is **one concept**, do not implement several different small things in one single branch
+- **Comment** the code
+- **one commit** should be **one modification**, summarized in a meaningful commit messages (a one, short line summary, then after a blank line, more details if needed)
+
+Finally, please keep in mind that there is an embryo of an automated test suite, in the `python/` subfolder, called `test_class.py`. It is far from perfect for many reason, one being that it also tests the wrapper and not only the C code, but without too much efforts, you should be able to write an automated test of your modification to ensure that it works as intended. It uses the [nose framework](`https://nose.readthedocs.org/en/latest/`), which you would need to install.
 
 
 ***
@@ -69,6 +79,9 @@ If your goal is instead to *work on your own project*, using CLASS, and its upda
 For the first solution to work, you will need a Github account. It is free under certain restrictions. 
 - For free, you will have the possibility to create 5 public repositories, but no private ones.
 - If you are a (PhD)-student, you can send them a nice e-mail, and you will also be able to create a few private repositories as well.
+
+You can then fork the class_public repository, which will create your own version of CLASS, with all the history. You can then check out this code locally, **delete the master branch** for added security, and
+start implementing a modification on some other branch.
 
 
 ### B) Cloning the repository locally
