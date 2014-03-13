@@ -1,10 +1,42 @@
+### General instructions
+
+#### Downloading
+
+CLASS is distributed in two ways, via its homepage, http://class-code.net, and via this Github public repository. Even though the zipped archive you will find on the homepage does not match exactly what you can download here (for instance the Makefile), both are fine to download.
+
+You can find all the releases (since the conversion to git) of CLASS on the page https://github.com/lesgourg/class_public/releases, with a choice between browsing the source code (designated with the hash code of the version), and downloading a zip or a tar.gz archive.
+
+By clicking on the three dots `...` next to a release, you can see the commit message. Due to the internal structure of the branches used for CLASS development, you can see all commits that lead to this point.
+
+#### Installing the main code
+
+Whichever method you chose to download the archive, once unzipped, the procedure does not change.
+
+~~~ code
+~]$ cd class/
+class]$ make
+~~~
+
+The `make` will create both the `class` executable, and the library `libclass.a` which is needed to install the Python and C++ wrappers.
+
+You can test if the installation was successful by trying
+
+~~~ code
+class]$ ./class explanatory.ini
+~~~
+
+To install the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]
+
+
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
 #### The clean way: install a proper C compiler and Python from package manager
 
 With 10.9, Mac OSX now packages a default c compiler that apparently does not support OpemMP, and a Python compiled against that. If you are using Brew, fink or macports, and installed a better C compiler, you will run into problems while trying to build the classy wrapper. **Be sure that you also installed a Python from your package manager**, or you will be faced with utter non-sensical output from the command 
 
-  $] python setup.py build
+~~~ code
+]$ python setup.py build
+~~~
 
 #### The other way (NOT FULLY TESTED, please edit)
 
