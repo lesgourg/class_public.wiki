@@ -7,20 +7,28 @@ Inside the directory `python/`, accessible from the root directory of CLASS, liv
 
 First, you must do a step more than for running CLASS traditionally. If you simply did
 
-    $] make class
+~~~ code
+class]$ make class
+~~~
 
 when compiling, you did not create the library (`libclass.a` file). You should do rather a
 
-    $] make
+~~~ code
+class]$ make
+~~~
 
 Now, go to the `python` subfolder, and run the installation script:
 
-    $] cd python/
-    $] python setup.py install --user
+~~~ code
+class]$ cd python/
+python]$ python setup.py install --user
+~~~
 
 You might get some warnings about error messages, which are harmless. As long as you do not get any errors here, you are good to proceed. To check that the installation truly succeeded, simply run:
 
-    $] python -c 'from classy import Class'
+~~~ code
+python]$ python -c 'from classy import Class'
+~~~
 
 If it succeeds (and does not return any error), the Python wrapper is installed.
 
@@ -36,15 +44,15 @@ The wrapper is designed to follow as closely as possible the behaviour of the un
 
 The basic flow to call CLASS through this interface, in a python script is the following
 
-1) import the module
-2) Create an instance of `Class`
-3) Define a dict holding the parameters you want to test
-4) Set the parameters to the `Class` instance
-5) Initialise the structures with the `compute` method
-6) Do stuff with what is inside (access the C_l, the power spectrum, thermodynamics quantities, what have you)
-7) Free the structures with the `struct_cleanup` method
-8) Delete the parameters inside the instance, with the `empty` method.
-9) Restart from step 3) with another set of parameters.
+1. import the module
+2. Create an instance of `Class`
+3. Define a dict holding the parameters you want to test
+4. Set the parameters to the `Class` instance
+5. Initialise the structures with the `compute` method
+6. Do stuff with what is inside (access the C_l, the power spectrum, thermodynamics quantities, what have you)
+7. Free the structures with the `struct_cleanup` method
+8. Delete the parameters inside the instance, with the `empty` method.
+9. Restart from step 3) with another set of parameters.
 
 Here follows an example of such a python script. Create a file `temp.py`, and copy paste the following lines:
 
@@ -103,11 +111,13 @@ Finally, a file `test_class.py` is present in this `python/` subfolder. It makes
 
 To run it, you need to install the Python module `nose`, which provides the command `nosetests`, and `nose-parameterized` to loop over the different scenarios, as explained below. You would then simply call
 
-    $] nosetests test_class.py
+~~~ code
+python]$ nosetests test_class.py
+~~~
 
 and go grab yourself a coffee. 
 
-The key part of the code are the following lines:
+The key part of the code are the following lines (which might be expanded with more cases now, but the principle is the same).
 
 ~~~ python
 
@@ -128,9 +138,11 @@ The key part of the code are the following lines:
 
 The decorator `@parameterized.expand` takes what comes after, the `itertools.product` and will create as many methods as needed, which will be fed the proper arguments. There are four arguments of the method, hence there are four tuples that are multiplied together by the `itertools.product`. Think of it as a Cartesian product. For instance, the first set of arguments, fed to the first function, will be:
 
+~~~ python
     name=`LCDM`, scenario={}, gauge='newtonian', nonlinear={}
+~~~
 
-the `name` keywor defines what the cosmological parameters will be. The keyword `scenario` manages the different possible outputs, then `gauge` and `nonlinear` are pretty self-explanatory.
+the `name` keyword defines what the cosmological parameters will be. The keyword `scenario` manages the different possible outputs, then `gauge` and `nonlinear` are pretty self-explanatory.
 
 *Note that this test suite tests both the underlying code* **and** *the wrapper. An error during the run is not necessarily a fault in CLASS.*
 
