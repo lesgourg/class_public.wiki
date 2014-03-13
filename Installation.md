@@ -8,9 +8,15 @@ You can find all the releases (since the conversion to git) of CLASS on the page
 
 By clicking on the three dots `...` next to a release, you can see the commit message. Due to the internal structure of the branches used for CLASS development, you can see all commits that lead to this point.
 
+Finally, if you want to checkout the code as a complete git repository, simply do
+
+~~~ code
+]$ git clone https://github.com/lesgourg/class_public.git class
+~~~
+
 #### Installing the main code
 
-Whichever method you chose to download the archive, once unzipped, the procedure does not change.
+Whichever method you chose to download the code, the procedure does not change.
 
 ~~~ code
 ~]$ cd class/
