@@ -44,10 +44,17 @@ With 10.9, Mac OSX now packages a default c compiler that apparently does not su
 ]$ python setup.py build
 ~~~
 
-#### The other way (NOT FULLY TESTED, please edit)
+#### The other way
 
-It seems you can also keep the Mac versions of the code. However, when compiling the wrapper, it will fail. One solution seems to be to copy manually the compilation command from the output of `python setup.py build` and remove a few offending flags. One seems to be the flag
+It seems you can also keep the Mac versions of the code. Here is described a way to get rid of the errors at compilation that you will certainly encounter, on [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]]
 
-`-mno-fused-madd`
+##### In a nutshell:
 
-Trying to recompile without this flags seems to still generate an error, but the resulting library seems usable
+1. Remove all the "-mno-fused-madd" in
+/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/_sysconfigdata.py
+2. Remove "_sysconfigdata.pyc" and "_sysconfigdata.pyo" in
+/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/
+
+Note that you have to use root access to make those changes.
+
+Thanks to Eiichiro Komatsu for digging this out !
