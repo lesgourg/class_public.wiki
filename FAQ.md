@@ -20,4 +20,12 @@ cd python/
 python setup.py install --user
 ~~~
 ------------
-2) ?
+2) The `python setup.py build` works, but not the `python setup.py install --user`, is it a serious problem?
+
+Short answer: **no**. The install part simply copies the library created to a place where python can find it from anywhere in the system. This is useful for instance to use classy from the python interpreter.
+
+However, Monte Python imports the library directly from the `build/lib.something/` directory located in the `python` directory of CLASS. Hence, Monte Python should work even without this step succeeding.
+
+The reason this error appears (seems to be limited to Mac) is unknown for the moment, sorry!
+
+------------------
