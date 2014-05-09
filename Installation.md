@@ -23,7 +23,7 @@ Whichever method you chose to download the code, the procedure does not change.
 class]$ make
 ~~~
 
-The `make` will create both the `class` executable, and the library `libclass.a` which is needed to install the Python and C++ wrappers.
+The `make` will create both the `class` executable, the library `libclass.a`, and the Python wrapper `classy`. You still have to compile the C++ wrapper on your own.
 
 You can test if the installation was successful by trying
 
@@ -31,7 +31,7 @@ You can test if the installation was successful by trying
 class]$ ./class explanatory.ini
 ~~~
 
-To install the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]
+If the installation of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]
 
 
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
