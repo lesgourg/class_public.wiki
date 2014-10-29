@@ -1,6 +1,6 @@
 ## Class
 
-1. **On Mac OS X 10.9, 10.10, I have problems with openMP, lgomp,**
+- **On Mac OS X 10.9, 10.10, I have problems with openMP, lgomp,**
 
 Namely, all the `.c` files compile, but at the linking stage, to create the
 `class` executable file, there is the following error:
@@ -45,14 +45,78 @@ make clean; make -j
 compiler, such as `gcc-4.8` or `gcc-4.9`. You can do this by using
 [brew](http://brew.sh/), and doing
 
-**THOMAS**
+~~~ code
+brew install gcc
+~~~
 
---------------------
+- **When compiling, you get a long list of errors similar to**:
+
+~~~ code
+/var/folders/gz/z699lk_d6vxg5ml4bk72yj4h0000gp/T//ccuHPsf2.s:34300:no such
+instruction: `vcomisd LC4(%rip), %xmm0'
+~~~
+
+**Solution**: this is a problem of the assembler on OSX. Try doing this:
+  
+  1. Modify the flags in the `Makefile` in **one** of the following two ways
+     (do a `make clean; make` every time):
+    a. Do not use `-march=native`  **OR**
+    b. Add the additional flag `-Wa,-q` (literally with no space between `,` and `-`) after the `gcc` command.
+  2. If you are using macports, try installing the package binutils.
+  3. Change compiler.
+
+## Python installation
+
+-  **I am missing modules, scipy, numpy, matplotlib, numexpr, etc**
+
+**On linux**: use your package manager to get those packages:
+
+~~~ code
+sudo apt-get install python-numpy python-scipy python-matplotlib ipython
+ipython-notebook
+~~~
+
+This will unfortunately install a rather old version of the `ipython`
+interactive interpreter. It is not such a big deal however, and you can
+probably live with this.
+
+**On Mac OS X**: there are several solutions, presented in increasing order of
+difficulty.
+
+  * Use [anaconda](https://store.continuum.io/cshop/anaconda/). Download the
+    `python 2.7` version corresponding to your OS.
+
+- **I get a missing module, but pip, the python package manager, tells me it is
+  already installed**:
+
+You can try to uninstall the `pip` module, and reinstall. For instance, if
+scipy was not found, you can try (without the part in brackets at first, and if
+it fails, try with the command in brackets also)
+
+~~~ code
+(sudo) pip uninstall scipy
+pip install scipy (--user)
+~~~
+
+- **`pip install scipy (--user)` fails and complains about a missing Fortran
+  compiler**:
+
+The error is not so specific in fact, you have to scroll up to
+see that it is a problem of missing Fortran compiler.
+
+Assuming that you are using `brew`, which is the case where we observed this
+error, you can install `gcc` with
+
+~~~ code
+brew install gcc
+~~~
+
+and try again.
 
 
 ## classy wrapper
 
-2. I try to compile the wrapper, but I have the following error:
+-  I try to compile the wrapper, but I have the following error:
 
 ~~~ code
 cannot find -lclass
@@ -74,7 +138,7 @@ cd python/
 python setup.py install --user
 ~~~
 ------------
-3. The `python setup.py build` works, but not the `python setup.py install --user`, is it a serious problem?
+-  The `python setup.py build` works, but not the `python setup.py install --user`, is it a serious problem?
 
 Short answer: **no**. The install part simply copies the library created to a place where python can find it from anywhere in the system. This is useful for instance to use classy from the python interpreter.
 
