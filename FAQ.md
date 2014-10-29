@@ -137,13 +137,11 @@ This should properly build the library. Then go back to the `python` subfolder a
 cd python/
 python setup.py install --user
 ~~~
-------------
--  The `python setup.py build` works, but not the `python setup.py install --user`, is it a serious problem?
 
-Short answer: **no**. The install part simply copies the library created to a place where python can find it from anywhere in the system. This is useful for instance to use classy from the python interpreter.
+- **You think you have installed Cython properly, but when compiling the
+wrapper you get an error that cython module is not installed.**
 
-However, Monte Python imports the library directly from the `build/lib.something/` directory located in the `python` directory of CLASS. Hence, Monte Python should work even without this step succeeding.
+**Solution**: Specify the correct python version in the Makefile, for instance
+python2.7 if that is the one you are using. If that is okay, try the pip
+uninstall reinstall trick mentioned elsewhere.
 
-The reason this error appears (seems to be limited to Mac) is unknown for the moment, sorry!
-
-------------------
