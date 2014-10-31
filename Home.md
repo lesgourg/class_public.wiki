@@ -4,7 +4,7 @@ Welcome to the CLASS public repository wiki!
 
 Please use [Anaconda](http://continuum.io/downloads), which is a Python
 distribution with graphical installer, and a package manager, that will play
-nicely with Mac OS X, and remove a lot of problem.
+nicely with Mac OS X, and remove a lot of problems.
 
 Note that you might encounter an error that reads `ValueError: unknown locale:
 UTF-8` when launching `ipython`. Please paste these two lines:
@@ -17,7 +17,7 @@ export LANG=en_US.UTF-8
 at the end of your file `~/.bash_profile`.
 
 If you know what you are doing, and/or are on a Linux, you can of course use
-the python distributions you want.
+the Python distribution you want.
 
 ## Table of contents
 * Detailed instructions on how to [[install the code | Installation]],
