@@ -1,9 +1,32 @@
 Welcome to the CLASS public repository wiki!
 
-* Detailed instructions on how to [[install the code | Installation]], including notes about installing on the  latest **Mac OS X 10.9**
-* You can find information on the [[Python wrapper | Python-wrapper ]].
-* Problems at compilation? See the [[frequently asked questions | FAQ ]].
+## For simplicity
+
+Please use [Anaconda](http://continuum.io/downloads), which is a Python
+distribution with graphical installer, and a package manager, that will play
+nicely with Mac OS X, and remove a lot of problem.
+
+Note that you might encounter an error that reads `ValueError: unknown locale:
+UTF-8` when launching `ipython`. Please paste these two lines:
+
+~~~
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+~~~
+
+at the end of your file `~/.bash_profile`.
+
+If you know what you are doing, and/or are on a Linux, you can of course use
+the python distributions you want.
+
+## Table of contents
+* Detailed instructions on how to [[install the code | Installation]],
+  including notes about installing on **Mac OS X 10.9+** and the `clang`
+  compiler.
+* You can find more information on the [[Python wrapper | Python-wrapper ]].
+* Problems at compilation, and **you don't understand the error message**? See
+  the [[frequently asked questions | FAQ ]], and search for the error message.
 
 ------
 
-* If you want to contribute to the code, please look at the [[ instructions | Public-Contributing ]]  ( WIP! )
+* If you want to contribute to the code, please look at the [[ instructions | Public-Contributing ]]
