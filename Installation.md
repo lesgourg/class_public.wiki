@@ -46,11 +46,11 @@ If Python does not complain when your type `import classy`, everything is in ord
 
 First, you must identify where the problem occurs:
 
-1. If you cannot execute `./class explanatory.ini`, you had a problem compiling the C code, i.e. of CLASS itself. Then, start reading the next paragraph `C compilation issues`. 
+1. If you cannot execute `./class explanatory.ini`, you had a problem compiling the C code, i.e. CLASS itself. Then, start reading the next paragraph **C compilation issues**. 
 
 2. If you can execute `./class explanatory.ini`, but you got an error message at the end of the compilation, and/or the above test `python; import classy` fails, then you had a problem only with the compilation of the Python wrapper `classy`. In that case: 
 * maybe you don't care, if you want to use only the C code in a terminal, and not Monte Python, nor CLASS from a python notebook. Then, ignore the problem, and in the future just type `make class` instead of `make` in order to compile only the C code. 
-* if you do care about the Python wrapper, and/or plan to use Monte Pyhton, then you must solve the wrapper compilation issue. Then you should look at the following paragraph `Python compilation issue`.
+* if you do care about the Python wrapper, and/or plan to use Monte Python, then you must solve the wrapper compilation issue. Then you should look at the following paragraph **Python compilation issue**.
 
 #### C compilation issue
 
