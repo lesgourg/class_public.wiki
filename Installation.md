@@ -32,7 +32,7 @@ You can test if the compilation of the `class` executable was successful by tryi
 class]$ ./class explanatory.ini
 ~~~
 
-The code should run normally and return a bit more than 20 lines of output, the first line being `Running CLASS version v...` and the last line being `Writing output files in ...`. Then, you can test that the Python wrapper was compiled succesfully by trying
+The code should run quickly (the execution time depends on your machine, the order of magnitude is the second) and return a bit more than 20 lines of output, the first line being `Running CLASS version v...` and the last line being `Writing output files in ...`. Then, you can test that the Python wrapper was compiled succesfully by trying
 
 ~~~ code
 class]$ python
