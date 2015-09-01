@@ -60,8 +60,7 @@ Usually, the compilation fails when you use a C compiler that it too old, or not
   * if the computer says that it does not have `gcc` installed, you must install it, unless you already have on your computer another C compiler that you want to use, but called differently (e.g. `icc`, `pgcc`, etc.). You can edit the file `Makefile` in the CLASS directory, locate the line `CC = gcc` and replace it with e.g. `CC = icc` or `CC = pgcc`.
   * maybe you have a good compiler, but if it is not a GNU compiler, the name of the compilation flag referring to OpenMP is not `-fopenmp` (it could be `-openmp`, `-mp`, etc.)  You can edit the file `Makefile` in the CLASS directory, locate the line `OMPFLAG   = -fopenmp` and replace it e.g. by `OMPFLAG   = -openmp` or `OMPFLAG   = -mp -mp=nonuma -mp=allcores -g`. 
    * or maybe you just have a too old compiler, for instance GNU gccc version 4.6 or lower. Then you need to dowload an updated version.          
-
-On Linux, it is particularly easy to download a more standard or more recent C compiler. We like the free GNU gcc, version 4.9 or higher, but CLASS can be compiled with many other modern C compilers from Intel, Portland, etc. Once you have installed the new compiler, just check with `gcc --version' that the gcc command points to your new compiler and not to the old one. If not, you might need to create a symbolic link from /usr/bin/gcc to the new compiler, or to change the order of your default path.
+   * on Linux, it is particularly easy to download a more standard or more recent C compiler. We like the free GNU gcc, version 4.9 or higher, but CLASS can be compiled with many other modern C compilers from Intel, Portland, etc. Once you have installed the new compiler, just check with `gcc --version' that the gcc command points to your new compiler and not to the old one. If not, you might need to create a symbolic link from /usr/bin/gcc to the new compiler, or to change the order of your default path.
 
 * Mac users with OS 10.8 or earlier: your MAC probably has GNU gcc by default, but a too old version (version 4.6 and lower were not compatible with OpenMP, the library which allows CLASS to run in parallel on the cores of your machine). Type `gcc --version` to see your version and try to get a new one (we recommend 4.9 or higher) using your package manager.
 
@@ -69,6 +68,7 @@ On Linux, it is particularly easy to download a more standard or more recent C c
 
     * you don't want to bother, you don't have time to fix the problem, you expect to run CLASS only very few times and you don't care if it is slower than it should. Then you can simply take the decision that CLASS will never parallelise, i.e. it will use only one core on your machine instead of all cores, and get slower. In that case you can keep `clang` to compile CLASS, but you must switch off the OpenMP compilation option. For that, edit the file `Makefile` in the CLASS directory, locate the line `OMPFLAG   = -fopenmp` and comment it out by typing a `#` first. Save and close the Makefile and type `make clean` and `make`. Now, at leastr the compilation of the Code should work. Check it with `./class explanatory.ini' and then go to the Pyhton compilation section if you have issues with the Pyhton wrapper compilation.
  
+    * [more soon...]
 
 #### Python compilation issue
 
