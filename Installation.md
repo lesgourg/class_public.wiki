@@ -32,7 +32,7 @@ You can test if the compilation of the `class` executable was successful by tryi
 class]$ ./class explanatory.ini
 ~~~
 
-The code should run quickly (the execution time depends on your machine, the order of magnitude is the second) and return a bit more than 20 lines of output. The first line starts with `Running CLASS version ...` and the last line by `Writing output files in ...`. If this worked, you can test that the Python wrapper was also compiled successfully by trying
+The code should run quickly (the execution time depends on your machine, the order of magnitude is the second) and return a bit more than 20 lines of output. The first line should start with `Running CLASS version ...` and the last line by `Writing output files in ...`. If this worked, you can test that the Python wrapper was also compiled successfully by trying
 
 ~~~ code
 class]$ python
@@ -40,9 +40,15 @@ class]$ python
 >>> exit()
 ~~~
 
-Python should not complain when your type `import classy`
+If Python does not complain when your type `import classy`, everything is in order.
 
 ### Troubleshooting
+
+If you cannot execute `./class explanatory.ini`, you had a problem compiling the C file. Then, start reading the next paragraph `C compilation issues`. If you can execute `./class explanatory.ini`, but you got an error message at the end of the compilation or the above test `pyhton; import classy` fails, then you have a problem only with the compilation of the Pyhton wrapper `classy`. In that case, maybe you don't care, if you want to use only the C code in a terminal, and not Monte Python, nor CLASS from a python notebook. Then, ignore the problem, and in the future just type `make class` instead of `make` in order to compile only the C code. But if you care about the Pyhton wrapper, and/or plan to use Monte Pyhton, then you must solve the wrapper compilation issue. Then you should look at the following paragraph `Python compilation issue`.
+
+### C compilation issue
+
+### Python compilation issue
 
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
