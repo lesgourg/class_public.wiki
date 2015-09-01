@@ -56,7 +56,7 @@ First, you must identify where the problem occurs:
 
 Usually, the CLASS compilation fails when you use a C compiler that it too old, or not main stream, or incompatible with OpenMP like the default C compiler delivered with MAC OS 10.9 Mavericks and 10.10 Yosemite.
 
-* Linux users: check whether the compilation error message says something about the impossibility to take into account the compilation flag `OMPFLAG = -fopenmp`. This is by far the most frequent issue. There are two ways to fix this. First check which version of C you are using with with `gcc --version'.
+* Linux users: check whether the compilation error message says something about some incompatibility with the compilation flag `OMPFLAG = -fopenmp`. This is by far the most frequent issue. There are two ways to fix this. First check which version of C you are using with with `gcc --version'.
   * if the computer says that it does not have `gcc` installed, you must install it, unless you already have on your computer another C compiler that you want to use, but called differently (e.g. `icc`, `pgcc`, etc.). You can edit the file `Makefile` in the CLASS directory, locate the line `CC = gcc` and replace it with e.g. `CC = icc` or `CC = pgcc`.
   * maybe you have a good compiler, but if it is not a GNU compiler, the name of the compilation flag referring to OpenMP is not `-fopenmp` (it could be `-openmp`, `-mp`, etc.)  You can edit the file `Makefile` in the CLASS directory, locate the line `OMPFLAG   = -fopenmp` and replace it e.g. by `OMPFLAG   = -openmp` or `OMPFLAG   = -mp -mp=nonuma -mp=allcores -g`. 
    * or maybe you just have a too old compiler, for instance GNU gccc version 4.6 or lower. Then you need to dowload an updated version.          
