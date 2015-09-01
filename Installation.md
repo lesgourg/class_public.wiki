@@ -56,7 +56,7 @@ First, you must identify where the problem occurs:
 
 Usually, the CLASS compilation fails when you use a C compiler that it too old, or not main stream, or incompatible with OpenMP like the default C compiler delivered with MAC OS 10.9 Mavericks and 10.10 Yosemite.
 
-* Linux users: check whether the compilation error message says that your computer does not understand the command `gcc` or the compilation flag `OMPFLAG = -fopenmp`. These are by far the most frequent issues. There are several ways to fix this. First check which version of C you have one your computer. Type `gcc --version` in your terminal.
+* Linux users: the compilation error message probably says that your computer does not understand the command `gcc` or the compilation flag `OMPFLAG = -fopenmp`. These are by far the most frequent issues. There are several ways to fix this. First check which version of C you have one your computer. Type `gcc --version` in your terminal.
 
   * if the terminal answers that you have gcc, version 4.6 or lower, you must update it to a more recent version (4.9, 5.0, 5.1, 5.2, etc.)
 
