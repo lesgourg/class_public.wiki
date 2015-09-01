@@ -56,11 +56,15 @@ First, you must identify where the problem occurs:
 
 Usually, the CLASS compilation fails when you use a C compiler that it too old, or not main stream, or incompatible with OpenMP like the default C compiler delivered with MAC OS 10.9 Mavericks and 10.10 Yosemite.
 
-* Linux users: check whether the compilation error message says something about some incompatibility with the compilation flag `OMPFLAG = -fopenmp`. This is by far the most frequent issue. There are several ways to fix this. First check which version of C you are using with with `gcc --version`.
-  * if the computer says that it does not have `gcc` installed, you must install it, unless you already have another C compiler which you want to use, and which is called differently (e.g. `icc`, `pgcc`, etc.). You can edit the file `Makefile` in the CLASS directory, locate the line `CC = gcc` and replace it with e.g. `CC = icc` or `CC = pgcc`.
-  * or maybe you have a good compiler, but if it is not a GNU compiler, the name of the compilation flag referring to OpenMP is not `-fopenmp` (it could be `-openmp`, `-mp`, etc.)  You can edit the file `Makefile` in the CLASS directory, locate the line `OMPFLAG   = -fopenmp` and replace it e.g. by `OMPFLAG   = -openmp` or `OMPFLAG   = -mp -mp=nonuma -mp=allcores -g`. 
-   * or maybe you just have a too old compiler, for instance GNU gccc version 4.6 or lower. Then you need to download an updated version.         
-   * on Linux, it is particularly easy to download a more standard or more recent C compiler. We like the free GNU gcc, version 4.9 or higher, but CLASS can be compiled with many other modern C compilers from Intel, Portland, etc. Once you have installed the new compiler, just check with `gcc --version' that the gcc command points to your new compiler and not to the old one. If not, you might need to create a symbolic link from /usr/bin/gcc to the new compiler, or to change the order of your default path.
+* Linux users: check whether the compilation error message says something about some incompatibility with the compilation flag `OMPFLAG = -fopenmp`. This is by far the most frequent issue. There are several ways to fix this. First check which version of C you have one your computer. Type `gcc --version` in your terminal.
+
+  * if the terminal answers that you have gcc, version 4.6 or lower, you must update it to a more recent version (4.9, 5.0, 5.1, 5.2, etc.)
+
+  * if the terminal answers that you do not have gcc, you must download it, unless you already have another C compiler which you want to use, and which is called differently (e.g. `icc`, `pgcc`, etc.). 
+
+  * if you choose to download or update the GNU compiler `gcc`: proceed like for installing any other new package on your linux system. Once you are done, check that when you type `gcc --version` you get indeed the name of the version you just installed. If you still get the old one, you might have to do something (create a symbolic link from `/usr/bin/gcc` to the new `gcc` executable, or change the order in your default path list) until `gcc --version` returns the correct version. Then do a `make clean; make`, and at least the C code should compile normally.   
+
+    * if you choose to use another recent C compiler (from intel, portland, etc.), that should be no problem, but you might need to edit two lines in the file `Makefile` located in the CLASS directory. The line `CC = gcc` may need to be replaced with the name of another executable, e.g. `CC = icc` or `CC = pgcc`, and the line `OMPFLAG   = -fopenmp` may need to be updated with the OpenMP flag compatible with the compiler, e.g. `OMPFLAG   = -openmp` or `OMPFLAG   = -mp -mp=nonuma -mp=allcores -g`. Then do a `make clean; make`, and at least the C code should compile normally.   
 
 * Mac users with OS 10.8 or earlier: your MAC probably has GNU gcc by default, but a too old version (version 4.6 and lower were not compatible with OpenMP, the library which allows CLASS to run in parallel on the cores of your machine). Type `gcc --version` to see your version and try to get a new one (we recommend 4.9 or higher) using your package manager.
 
