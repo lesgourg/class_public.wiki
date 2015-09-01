@@ -23,16 +23,26 @@ Whichever method you chose to download the code, the procedure does not change.
 class]$ make
 ~~~
 
-The `make` will create both the `class` executable, the library `libclass.a`, and the Python wrapper `classy`. You still have to compile the C++ wrapper on your own.
+The `make` will create both the `class` executable, the library `libclass.a`, and the Python wrapper `classy` (For more details on the installation and use of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]). You still have to compile the C++ wrapper on your own.
 
-You can test if the installation was successful by trying
+Usually, the compilation returns a few lines of warning. The important thing is that it should return no errors.
+You can test if the compilation of the `class` executable was successful by trying
 
 ~~~ code
 class]$ ./class explanatory.ini
 ~~~
 
-If the installation of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]
+The code should run normally and return a bit more than 20 lines of output, the first line being `Running CLASS version v...` and the last line being `Writing output files in ...`. Then, you can test that the Python wrapper was compiled succesfully by trying
 
+~~~ code
+class]$ python
+>>> import classy
+>>> exit()
+~~~
+
+Python should not complain when your type `import classy`
+
+### Troubleshooting
 
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
