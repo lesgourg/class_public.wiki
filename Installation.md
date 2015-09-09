@@ -78,7 +78,7 @@ Usually, the CLASS compilation fails when you use a C compiler that it too old, 
 correct compiler. Then just type `make clean; make` and the C code compilation will work.
        * a simpler way, totally harmless for your computer, is to edit the file `Makefile` located in the `class/` directory. The line `CC = gcc` can then be replaced by the full path of the correct compiler, e.g. `CC = /usr/bin/local/gcc`. Then the fix will work only for CLASS: this might be an advantage or an inconvenient for you, depending on what else you are doing on your Mac...
 
-    * now that you have the C code CLASS compiled on your mac OS 10.9 or 10.10, you might still have problems compiling the Pyhton wrapper (if needed). A classical problem is that upon installation, the Python packages might have been compiled with a C compiler incompatible with the one that you are using now... we give some hints on how to solve these problems in the next paragraph.
+    * now that you have the C code CLASS compiled on your Mac OS 10.9 or 10.10, you might still have problems for compiling the Python wrapper (if needed). A classical problem is that upon installation, the Python packages might have been compiled with a C compiler incompatible with the one that you are using now... we give some hints on how to solve these problems in the next paragraph.
 
 #### Python compilation issue
 
