@@ -60,8 +60,8 @@ Usually, the CLASS compilation fails when you use a C compiler that it too old, 
 
  * first check which version of C is installed on your computer. Type `gcc --version` in your terminal:
 
-   * if the terminal answers that you have `gcc`, version 4.6 or lower, you must update it with a more recent version (4.9, 5.0, 5.1, 5.2, etc.)
-   * if the terminal answers that you do not have `gcc`, you must download it, unless you already have another C compiler which you want to use, and which is called differently (e.g. `icc`, `pgcc`, etc.). 
+   * if the terminal answers that you have `gcc`, version 4.6 or lower, you must update it with a more recent version (4.9, 5.0, 5.1, 5.2, etc.).
+* * if the terminal answers that you do not have `gcc`, you must download it, unless you already have another C compiler which you want to use, and which is called differently (e.g. `icc`, `pgcc`, etc.). 
 
  * if you choose to download or update the GNU compiler `gcc`: proceed like for installing any other new package on your linux system. Once you are done, check that when you type `gcc --version` you get indeed the number of the version you just installed. If you still get the old one, you might have to do something (create a symbolic link from `/usr/bin/gcc` to the new `gcc` executable, or change the order in your default path list) until `gcc --version` returns the correct version. Then do a `make clean; make`, and at least the C code should compile normally.   
 
