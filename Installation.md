@@ -26,7 +26,7 @@ class]$ make
 The `make` will create both the `class` executable, the library `libclass.a`, and the Python wrapper `classy` (For more details on the installation and use of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]). You still have to compile the C++ wrapper on your own.
 
 Usually, the compilation returns a few lines of warning. The important thing is that it should return no errors.
-You can test if the compilation of the `class` executable was successful by trying
+You can test whether the compilation of the `class` executable was successful by trying
 
 ~~~ code
 class]$ ./class explanatory.ini
@@ -46,7 +46,7 @@ If Python does not complain when your type `import classy`, everything is in ord
 
 First, you must identify where the problem occurs:
 
-* If you cannot execute `./class explanatory.ini`, you had a problem compiling the C code, i.e. CLASS itself. Then, start reading the next paragraph **C compilation issues**. 
+* If you cannot execute `./class explanatory.ini`, you had a problem compiling the C code, i.e. CLASS itself. Then, start reading the next paragraph **C compilation issue**. 
 
 * If you can execute `./class explanatory.ini`, but you got an error message at the end of the compilation, and/or the above test `python; import classy` fails, then you had a problem only with the compilation of the Python wrapper `classy`. In that case: 
     * maybe you don't care, if you want to use only the C code in a terminal, and not Monte Python, nor CLASS from a Python notebook. Then, just ignore the problem, and in the future, just type `make class` instead of `make`, in order to compile only the C code. 
