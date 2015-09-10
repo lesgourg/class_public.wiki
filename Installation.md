@@ -92,9 +92,9 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ~~~
 
-The version number should be in the 2.7 range (so 2.7.x). Things can work also with 2.6, provided you complement it with only a few missing packages - but the simplest is to have 2.7. Python 3 is not supposed to be compatible with Python 2 so it won't work at all with 3. If in the previous test you did not get 2.7, you should either install it, or if you already have it somewhere, tell your computer to use the right version. This can be done in various ways. For instance, you can edit the `Makefile` and change the line `PYTHON = python` for a different name (e.g. `PYTHON = python27`) and/or a different path (e.g. `PYTHON = /usr/local/bin/python`). Or you can change the order of default pathes on your computer, so that the version you want is chosen in priority when you type `python`.  It is also possible that you have the correct version of Python, but compiled with a C compiler incompatible with what you are now using for compiling CLASS. This is unusual on Linux and Mac <10.9, but it may happen, and you can get a hint of it by looking at the second line of output after typing `python`. If you are in that case, you should download a fresh version of Python, and let it compile with what is now your default C compiler.
+   The version number should be in the 2.7 range (so 2.7.x). Things can work also with 2.6, provided you complement it with only a few missing packages - but the simplest is to have 2.7. Python 3 is not supposed to be compatible with Python 2 so it won't work at all with 3. If in the previous test you did not get 2.7, you should either install it, or if you already have it somewhere, tell your computer to use the right version. This can be done in various ways. For instance, you can edit the `Makefile` and change the line `PYTHON = python` for a different name (e.g. `PYTHON = python27`) and/or a different path (e.g. `PYTHON = /usr/local/bin/python`). Or you can change the order of default pathes on your computer, so that the version you want is chosen in priority when you type `python`.  It is also possible that you have the correct version of Python, but compiled with a C compiler incompatible with what you are now using for compiling CLASS. This is unusual on Linux and Mac <10.9, but it may happen, and you can get a hint of it by looking at the second line of output after typing `python`. If you are in that case, you should download a fresh version of Python, and let it compile with what is now your default C compiler.
 
-The other source of trouble is when you have a good python version but missing packages. Normally you will understand that you are in this situation by looking at the compilation error message: the computer will report `ImportError: No module named ...` Most frequently the missing modules are `numpy` and/or `cython`. You can cross-check whether they are installed with a short session:
+   The other source of trouble is when you have a good python version but missing packages. Normally you will understand that you are in this situation by looking at the compilation error message: the computer will report `ImportError: No module named ...` Most frequently the missing modules are `numpy` and/or `cython`. You can cross-check whether they are installed with a short session:
 
 ~~~ code
 class]$ python
@@ -103,16 +103,16 @@ class]$ python
 >>> exit()
 ~~~
 
-If some of these modules are missing, import them one after each other. The easiest is usually to type just:
+   If some of these modules are missing, import them one after each other. The easiest is usually to type just:
 
 ~~~ code
 class]$ pip install numpy
 class]$ pip install cython
 ~~~
 
-If this does not work, use your browser to get some help on python modules installation. (Note: for using MontePython, a third module should be installed, `scipy`).
+   If this does not work, use your browser to get some help on python modules installation. (Note: for using MontePython, a third module should be installed, `scipy`).
 
-With a correct Python version, compiled with a compatible C compiler, and the above 2 modules available, you should be able to compile everything with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make`, to be sure that you are redoing the compilation from scratch. During the compilation of the Python wrapper, there are always several warnings in the compilation message. Don't be scared by them: as long as they are warnings and not errors, they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
+   With a correct Python version, compiled with a compatible C compiler, and the above 2 modules available, you should be able to compile everything with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make`, to be sure that you are redoing the compilation from scratch. During the compilation of the Python wrapper, there are always several warnings in the compilation message. Don't be scared by them: as long as they are warnings and not errors, they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
 
 ~~~ code
 class]$ python
@@ -120,15 +120,15 @@ class]$ python
 >>> exit()
 ~~~
 
-If this works, you are all set.
+   If this works, you are all set.
 
 * _Mac users with OS 10.9 Mavericks or 10.10 Yosemite:_ when you compiled CLASS, you used one of the two options detailed above:
 
-   * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then you may wish to keep using the same logic and use the default Python version shipped with your Mac... for some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
+   * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then you may wish to keep using the same logic, and use the default Python version shipped with your Mac... For some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
 
       1. Remove all the `-mno-fused-madd` in
 `/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/_sysconfigdata.py`
-      2. Remove `_sysconfigdata.pyc` and "_sysconfigdata.pyo" in
+      2. Remove `_sysconfigdata.pyc` and `_sysconfigdata.pyo` in
 `/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/`
 
       Note that you have to use root access to make those changes.
