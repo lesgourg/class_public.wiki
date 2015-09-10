@@ -134,3 +134,5 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
       Note that you have to use root access to make those changes.
 
    * or you did install another C compiler (GNU's `gcc`, Intel's `icc`, etc.). Then your remaining problems with Python should be the same as if you were using _Linux_, and you should go through the previous section, just after **Python compilation issue**. Pay a special attention to the compatibility between C and Python. This means that you should probably use the same package manager to download, first, the C compiler, and then, Python 2.7 (e.g Homebrew, MacPorts...). Mixing the two (e.g. getting C with `brew gcc` and Python with MacPorts) usually results in a big mess!
+
+** Please write us if you see a way to improve and expand this documentation, or if your experience contradicts what is written here **
