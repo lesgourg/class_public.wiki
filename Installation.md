@@ -133,27 +133,4 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
       Note that you have to use root access to make those changes.
 
-### Note on installing CLASS and its Python wrapper on Maverick (WIP)
-
-#### The clean way: install a proper C compiler and Python from package manager
-
-With 10.9, Mac OSX now packages a default c compiler that apparently does not support OpemMP, and a Python compiled against that. If you are using Brew, fink or macports, and installed a better C compiler, you will run into problems while trying to build the classy wrapper. **Be sure that you also installed a Python from your package manager**, or you will be faced with utter non-sensical output from the command 
-
-~~~ code
-]$ python setup.py build
-~~~
-
-#### The other way
-
-It seems you can also keep the Mac versions of the code. Here is described a way to get rid of the errors at compilation that you will certainly encounter, on [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]]
-
-##### In a nutshell:
-
-1. Remove all the "-mno-fused-madd" in
-/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/_sysconfigdata.py
-2. Remove "_sysconfigdata.pyc" and "_sysconfigdata.pyo" in
-/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/
-
-Note that you have to use root access to make those changes.
-
-Thanks to Eiichiro Komatsu for digging this out !
+   * or you did install another C compiler (GNU's `gcc`, Intel's `icc`, etc.). Then your remaining problems with Python should be the same as if you were using _Linux_, and you should go through the previous section, just after **Python compilation issue**. Pay a special attention to the compatibility between C and Python. This means that you should probably use the same package manager to download, first, the C compiler, and then, Python 2.7 (e.g Homebrew, MacPorts...). Mixing the two (e.g. getting C with `brew gcc` and Python with MacPorts) usually results in a big mess!
