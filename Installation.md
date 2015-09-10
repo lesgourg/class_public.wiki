@@ -110,15 +110,17 @@ class]$ pip install numpy
 class]$ pip install cython
 ~~~
 
-If this does not work, use your browser to get some help on python modules installation. (Note: for using Monte Python, a third module should be installed, `scipy`).
+If this does not work, use your browser to get some help on python modules installation. (Note: for using MontePython, a third module should be installed, `scipy`).
 
-With a correct Python version, compiled with a compatible C compiler, and the above 3 modules available, you shoudl expect the Python wrapper to compile normally with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make` to be sure that you are redoing the compilation from scratch. During the compilation of the Pyhton wrapper, there are always several warnings in the compilation message. Don;t be scared by them, as long as they are warnings and not errors they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
+With a correct Python version, compiled with a compatible C compiler, and the above 2 modules available, you should be able to compile everything with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make`, to be sure that you are redoing the compilation from scratch. During the compilation of the Python wrapper, there are always several warnings in the compilation message. Don't be scared by them: as long as they are warnings and not errors, they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
 
 ~~~ code
 class]$ python
 >>> import classy
 >>> exit()
 ~~~
+
+If this works you are all set.
 
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
