@@ -120,7 +120,18 @@ class]$ python
 >>> exit()
 ~~~
 
-If this works you are all set.
+If this works, you are all set.
+
+* _Mac users with OS 10.9 Mavericks or 10.10 Yosemite:_ when you compiled CLASS, you used one of the two options detailed above:
+
+   * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then you may wish to keep using the same logic and use the default Python version shipped with your Mac... for some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
+
+      1. Remove all the `-mno-fused-madd` in
+`/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/_sysconfigdata.py`
+      2. Remove `_sysconfigdata.pyc` and "_sysconfigdata.pyo" in
+`/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/`
+
+      Note that you have to use root access to make those changes.
 
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
