@@ -96,29 +96,29 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
    The other source of trouble is when you have a good python version but missing packages. Normally you will understand that you are in this situation by looking at the compilation error message: the computer will report `ImportError: No module named ...` Most frequently the missing modules are `numpy` and/or `cython`. You can cross-check whether they are installed with a short session:
 
-~~~ code
-class]$ python
->>> import numpy
->>> import cython
->>> exit()
-~~~
+   ~~~ code
+   class]$ python
+   >>> import numpy
+   >>> import cython
+   >>> exit()
+   ~~~
 
    If some of these modules are missing, import them one after each other. The easiest is usually to type just:
 
-~~~ code
-class]$ pip install numpy
-class]$ pip install cython
-~~~
+   ~~~ code
+   class]$ pip install numpy
+   class]$ pip install cython
+   ~~~
 
    If this does not work, use your browser to get some help on python modules installation. (Note: for using MontePython, a third module should be installed, `scipy`).
 
    With a correct Python version, compiled with a compatible C compiler, and the above 2 modules available, you should be able to compile everything with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make`, to be sure that you are redoing the compilation from scratch. During the compilation of the Python wrapper, there are always several warnings in the compilation message. Don't be scared by them: as long as they are warnings and not errors, they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
 
-~~~ code
-class]$ python
->>> import classy
->>> exit()
-~~~
+   ~~~ code
+   class]$ python
+   >>> import classy
+   >>> exit()
+   ~~~
 
    If this works, you are all set.
 
