@@ -84,13 +84,13 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
 * _Linux users, or Mac users with OS 10.8 or earlier:_ if you could compile the C code but not the Python wrapper, you probably have a too old or too recent version of Python, or maybe you have some Python modules missing. You might have several versions of python installed on your computer (different versions from different sources). The compilation of the python wrapper will be done by default by the python version used when you type just the command `python` in a terminal. Try it. You will see the version number, and indications on the version of C used to compile it, e.g.:
 
-~~~ code
-class]$ python
-Python 2.7.9 (default, Apr 27 2015, 18:58:46) 
-[GCC 4.2.1 Compatible Apple LLVM 6.1.0 (clang-602.0.49)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> 
-~~~
+   ~~~ code
+   class]$ python
+   Python 2.7.9 (default, Apr 27 2015, 18:58:46) 
+   [GCC 4.2.1 Compatible Apple LLVM 6.1.0 (clang-602.0.49)] on darwin
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>> 
+   ~~~
 
    The version number should be in the 2.7 range (so 2.7.x). Things can work also with 2.6, provided you complement it with only a few missing packages - but the simplest is to have 2.7. Python 3 is not supposed to be compatible with Python 2 so it won't work at all with 3. If in the previous test you did not get 2.7, you should either install it, or if you already have it somewhere, tell your computer to use the right version. This can be done in various ways. For instance, you can edit the `Makefile` and change the line `PYTHON = python` for a different name (e.g. `PYTHON = python27`) and/or a different path (e.g. `PYTHON = /usr/local/bin/python`). Or you can change the order of default pathes on your computer, so that the version you want is chosen in priority when you type `python`.  It is also possible that you have the correct version of Python, but compiled with a C compiler incompatible with what you are now using for compiling CLASS. This is unusual on Linux and Mac <10.9, but it may happen, and you can get a hint of it by looking at the second line of output after typing `python`. If you are in that case, you should download a fresh version of Python, and let it compile with what is now your default C compiler.
 
