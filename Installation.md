@@ -82,6 +82,44 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
 #### Python compilation issue
 
+* _Linux users, or Mac users with OS 10.8 or earlier:_ if you could compile the C code but not the Python wrapper, you probably have a too old or too recent version of Python, or maybe you have some Python modules missing. You might have several versions of python instealled on your computer (different versionbs from different sources). The compilation of the python wrapper will be done by default by the python version used when you type just the command `python` in a terminal. Try it. You will see the version number, and indications on the version of C used to compile it, e.g.:
+
+~~~ code
+class]$ python
+Python 2.7.9 (default, Apr 27 2015, 18:58:46) 
+[GCC 4.2.1 Compatible Apple LLVM 6.1.0 (clang-602.0.49)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> 
+~~~
+
+The version number should be in the 2.7 range (so 2.7.x). Things can work also with 2.6, provided you complement it with only a few missing packages - but the simplest is to have 2.7. Python 3 is not supposed to be compatible with Python 2 so it won't work at all with 3. If in the previous test you did not get 2.7, you should either install a package with python2.7, or if you have it already somewhere, tell you computer to use the right version. This can be done in various way. For instance, you can edit the `Makefile` and change the line `PYTHON = python` for a different name (e.g. `PYTHON = python27`) and/or a different path (e.g. `PYTHON = /usr/local/bin/python`). Or you can change the order of default pathes on your computer, so that the version you want is chosen in priority when you type `python`.  It is also possible that you have the correct version of pyhton (2.7), but compiled with a C compiler incompatible with what you are now using for compiling CLASS. This is unusual on Linux and Mac 10.8-, but it may happen, and you could have a hint of it by looking at the second line of output after typing `python`. In that case you should dowload a fresh version of python and let it compile with what is now your default C compiler.
+
+The other source of trouble is when you have a good python version but missing packages. Normally you will undrestand that you are in this situation by looking at the compilation error message: the computer will report `ImportError: No module named ...`. Most frequently the missing modules are `numpy` and/or `cython`. You can check that they are missing or not by opening a python window in a terminal and trying each of them. Normally you should be able toi have a short session like:
+
+~~~ code
+class]$ python
+>>> import numpy
+>>> import cython
+>>> exit()
+~~~
+
+If some of these modules are missing, import them one after each other. The easiest is usually to type just:
+
+~~~ code
+class]$ pip install numpy
+class]$ pip install cython
+~~~
+
+If this does not work, use your browser to get some help on python installation packages. (Note: for using Monte Python, a third module should be installed, `scipy`).
+
+With a correct Python version, compiled with a compatible C compiler, and the above 3 modules available, you shoudl expect the Python wrapper to compile normally with the command `make`. After installing new versions, compilers, etc., remember to type `make clean` before `make` to be sure that you are redoing the compilation from scratch. During the compilation of the Pyhton wrapper, there are always several warnings in the compilation message. Don;t be scared by them, as long as they are warnings and not errors they are harmless. To be sure that everything compiled correctly, do the test mentioned at the top of this page:
+
+~~~ code
+class]$ python
+>>> import classy
+>>> exit()
+~~~
+
 ### Note on installing CLASS and its Python wrapper on Maverick (WIP)
 
 #### The clean way: install a proper C compiler and Python from package manager
