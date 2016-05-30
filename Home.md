@@ -1,4 +1,5 @@
 Welcome to the CLASS public repository wiki!
+This is not the same as the CLASS online documentation that you can find [here](http://lesgourg.github.io/class_public/class_public-2.5.0/doc/manual/html/index.html).
 
 ## For simplicity
 
