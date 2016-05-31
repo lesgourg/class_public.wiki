@@ -2,7 +2,7 @@
 
 #### Downloading
 
-CLASS is distributed in two ways, via its homepage, http://class-code.net, and via this Github public repository (on [this page](https://github.com/lesgourg/class_public), click the green button >clone or download> ). Even though the zipped archive you will find on the homepage does not match exactly what you can download here (for instance the Makefile), both are fine to download.
+CLASS is distributed in two ways, via its homepage, http://class-code.net, and via this Github public repository (on [this page](https://github.com/lesgourg/class_public), click the green button "clone or download"). Even though the zipped archive you will find on the homepage does not match exactly what you can download here (for instance the Makefile), both are fine to download.
 
 You can find all the releases (since the conversion to git) of CLASS on the page https://github.com/lesgourg/class_public/releases, with a choice between browsing the source code (designated with the hash code of the version), and downloading a zip or a tar.gz archive.
 
