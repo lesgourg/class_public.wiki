@@ -19,7 +19,7 @@ Whichever method you chose to download the code, the procedure does not change. 
 class]$ make
 ~~~
 
-The `make` will create both the `class` executable, the library `libclass.a`, and the Python wrapper `classy` (For more details on the installation and use of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]). 
+The `make` is set to create the `class` executable, the library `libclass.a`, and the Python wrapper `classy` (For more details on the installation and use of the Python wrapper, please refer to [[the detailed explanation| Python-wrapper]]). 
 
 _If you are a C++ developper, you may need to use our C++ wrapper, located in the `cpp/` directory. You still have to compile it on your own. But thia wrapper is not necessary for a standard use of CLASS and of MontePython._
 
