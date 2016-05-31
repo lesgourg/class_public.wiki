@@ -2,7 +2,7 @@
 
 #### Downloading
 
-CLASS is distributed in two ways, via its homepage, http://class-code.net, and via this Github public repository (on [this page](https://github.com/lesgourg/class_public), click the green button "clone or download"). Even though the zipped archive that you will find on the homepage is the same that you can download here. If you know git, instead of dowloading a zipped archive, you probably want to checkout the code as a complete git repository, with
+CLASS is distributed in two ways, via its homepage, http://class-code.net, and via this Github public repository (on [this page](https://github.com/lesgourg/class_public), click the green button "clone or download"). The zipped archive that you will find on the homepage is the same that you can download here. If you know git, instead of dowloading a zipped archive, you probably want to checkout the code as a complete git repository, with
 
 ~~~ code
 ]$ git clone https://github.com/lesgourg/class_public.git class
