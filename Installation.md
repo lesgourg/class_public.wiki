@@ -38,7 +38,7 @@ class]$ python
 >>> exit()
 ~~~
 
-If Python does not complain when your type `import classy`, everything is in order.
+If Python does not complain when your type `import classy`, everything is in order. If one of these steps did not succeed, the next section is for you...
 
 ### Compilation issues
 
