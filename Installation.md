@@ -12,7 +12,7 @@ _In case you are interested in old versions: you can find all the releases of CL
 
 #### Installing the main code
 
-Whichever method you chose to download the code, the procedure does not change. After eventually unpacking the zipped archive, you get a directory called `class/`, or `class_public`, or with a version number at the end. Whatever it is called, go there and just try to `make`:
+Whichever method you chose to download the code, the procedure does not change. After eventually unpacking the zipped archive, you get a directory called `class/`, or `class_public/`, or this name with a version number at the end. Whatever it is called, go there and just try to `make`:
 
 ~~~ code
 ~]$ cd class/
