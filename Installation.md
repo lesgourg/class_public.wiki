@@ -120,9 +120,9 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
    If this works, you are all set.
 
-* _Mac users with OS 10.9 Mavericks or 10.10 Yosemite:_ when you compiled CLASS, you used one of the two options detailed above:
+* _Mac users with OS 10.9 Mavericks or 10.10 Yosemite or 10.11 El Capitan:_ when you compiled CLASS, you used one of the two options detailed above:
 
-   * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then you may wish to keep using the same logic, and use the default Python version shipped with your Mac... For some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
+   * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then, on top of commenting `OMPFLAG   = -fopenmp` in the `Makefile`, you also need to comment the line `extra_link_args=['-lgomp'],` at the end of the file `pyhton/setup.py`. Then you may wish to keep using the same logic, and use the default Python version shipped with your Mac... For some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
 
       1. Remove all the `-mno-fused-madd` in
 `/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/_sysconfigdata.py`
