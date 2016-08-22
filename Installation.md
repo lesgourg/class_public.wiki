@@ -52,7 +52,7 @@ First, you must identify where the problem occurs:
 
 #### C compilation issue
 
-Usually, the CLASS compilation fails when you use a C compiler that it too old, or not main stream, or incompatible with OpenMP like the default C compiler delivered with MAC OS 10.9 Mavericks and 10.10 Yosemite.
+Usually, the CLASS compilation fails when you use a C compiler that it too old, or not main stream, or incompatible with OpenMP like the default C compiler delivered with MAC OS 10.9 Mavericks and higher.
 
 * _Linux users:_ the compilation error message probably says that your computer does not understand the command `gcc` or the compilation flag `OMPFLAG = -fopenmp`. These are by far the most frequent issues. There are several ways to fix this. 
 
@@ -67,7 +67,7 @@ Usually, the CLASS compilation fails when you use a C compiler that it too old, 
 
 * _Mac users with OS 10.8 or earlier:_ the GNU compiler `gcc` is probably installed on your Mac by default, but in a too old version (version 4.6 and lower were not compatible with OpenMP, the library which allows CLASS to run in parallel on all the cores of your machine). Type `gcc --version` to check your version number, and try to get a new one (we recommend 4.9 or higher) using your package manager.
 
-* _Mac users with OS 10.9 Mavericks or 10.10 Yosemite:_ these systems are based on a C compiler called `clang` which is very good, but unfortunately not supporting OpenMP (the library which allows CLASS to run in parallel on all the cores of your machine). You can check that you are in this case by typing `gcc --version`. The second line of output will be something like `Apple LLVM version 6.1.0 (clang-602.0.49)...`, maybe with different number, but the word `clang` appears. Then you have different options:
+* _Mac users with OS 10.9 Mavericks and higher:_ these systems are based on a C compiler called `clang` which is very good, but unfortunately not supporting OpenMP (the library which allows CLASS to run in parallel on all the cores of your machine). You can check that you are in this case by typing `gcc --version`. The second line of output will be something like `Apple LLVM version 6.1.0 (clang-602.0.49)...`, maybe with different number, but the word `clang` appears. Then you have different options:
 
     * if you don't want to bother; or if you don't have time to fix the problem; or if you expect to run CLASS only very few times, not caring whether it is fast or slow... then you can simply take the decision that CLASS will not parallelise. In other words, it will use only 1 core on your machine instead of N cores, and it will be approximately N times slower. In that case, you can keep `clang` as a C compiler for CLASS, but you must switch off the OpenMP compilation flag. For that, edit the file `Makefile` in the `class/` directory, locate the line `OMPFLAG   = -fopenmp`, and comment it out by typing a `#` first. Save and close the Makefile. Finally, type `make clean` and `make`. Now, at least the compilation of the C code should work. Check it with `./class explanatory.ini` and then go to the Python compilation section if you have further issues with the Python wrapper compilation.
  
@@ -76,7 +76,7 @@ Usually, the CLASS compilation fails when you use a C compiler that it too old, 
 correct compiler. Then just type `make clean; make` and the C code compilation will work.
        * a simpler way, totally harmless for your computer, is to edit the file `Makefile` located in the `class/` directory. The line `CC = gcc` can then be replaced by the full path of the correct compiler, e.g. `CC = /usr/bin/local/gcc`. Then the fix will work only for CLASS: this might be an advantage or an inconvenient for you, depending on what else you are doing on your Mac...
 
-    * now that you have the C code CLASS compiled on your Mac OS 10.9 or 10.10, you might still have problems for compiling the Python wrapper (if needed). A classical problem is that upon installation, the Python packages might have been compiled with a C compiler incompatible with the one that you are using now... we give some hints on how to solve these problems in the next paragraph.
+    * now that you have the C code CLASS compiled on your Mac OS 10.9 or higher, you might still have problems for compiling the Python wrapper (if needed). A classical problem is that upon installation, the Python packages might have been compiled with a C compiler incompatible with the one that you are using now... we give some hints on how to solve these problems in the next paragraph.
 
 #### Python compilation issue
 
@@ -120,7 +120,7 @@ correct compiler. Then just type `make clean; make` and the C code compilation w
 
    If this works, you are all set.
 
-* _Mac users with OS 10.9 Mavericks or 10.10 Yosemite or 10.11 El Capitan:_ when you compiled CLASS, you used one of the two options detailed above:
+* _Mac users with OS 10.9 Mavericks or higher:_ when you compiled CLASS, you used one of the two options detailed above:
 
    * either you didn't want to bother and you used the default `gcc` (which is in fact `clang`) for compilation, eventually loosing parallelisation functionalities. Then, on top of commenting `OMPFLAG   = -fopenmp` in the `Makefile`, you also need to comment the line `extra_link_args=['-lgomp'],` at the end of the file `pyhton/setup.py`. Then you may wish to keep using the same logic, and use the default Python version shipped with your Mac... For some reason, this does not work from scratch, you will certainly encounter a [[stackoverflow | http://stackoverflow.com/questions/22313407/clang-error-unknown-argument-mno-fused-madd-python-package-installation-fa]] error. But Eiichiro Komatsu digged a way to solve the problem. In a nutshell:
 
