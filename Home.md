@@ -30,10 +30,10 @@ the Python distribution you want.
   the [[frequently asked questions | FAQ ]], and search for the error message.
 
 ## Branches
-On this CLASS public repository you will find only a limited number of branches:
-* the master branch contains the latest release (corresponding to a version tag, e.g. v2.7.3)
-* some intermediate commits between two tagged version can be found in the branch x.y with highest numbers (e.g. 2.7). It might contain a few more bug fixes than the master branch.
-* the class_matter branch contains a parallel version computing large scale structure CL's with the FFTlog method of the paper [Beyond the traditional Line-of-Sight approach of cosmological angular statistics, JCAP 1810 (2018) 047](http://arxiv.org/pdf/1807.09540.pdf). It includes the calculation of the required hypergeometrical functions and it is provided with an illustrative input file matter.ini
+On this CLASS public repository, you will find only a limited number of branches:
+* the `master` branch contains the latest release (corresponding to a version tag, e.g. v2.7.3)
+* some intermediate commits between two tagged version can be found in the branch `x.y` with highest numbers (e.g. `2.7`). It might contain a few more bug fixes than the master branch.
+* the `class_matter` branch contains a parallel version computing large scale structure CL's with the FFTlog method of the paper [Beyond the traditional Line-of-Sight approach of cosmological angular statistics, JCAP 1810 (2018) 047](http://arxiv.org/pdf/1807.09540.pdf). It includes the calculation of the required hypergeometrical functions and it is provided with an illustrative input file matter.ini
 
 ------
 
