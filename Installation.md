@@ -15,7 +15,7 @@ _The source code and necessary files will be installed to where your python pack
 
 ##### 2) Via a manual download
 
-You can download the source code either from the homepage [[class-code.net](http://class-code.net/)](http://class-code.net/) or from the [github public repository](https://github.com/lesgourg/class_public). For the homepage, you will find a zipped folder containing all files necessary to install class yourself, see the installation instructions below. For the github public repository, simply click on the green button "clone or download". The download option will download the same zipped archive as from the website. The clone option will download all the extracted code into a folder on your computer using git. If you know git and want to check out the code as a git repository (download the extracted files), use
+You can download the source code either from the homepage [class-code.net](http://class-code.net/) or from the [github public repository](https://github.com/lesgourg/class_public). For the homepage, you will find a zipped folder containing all files necessary to install class yourself, see the installation instructions below. For the github public repository, simply click on the green button "clone or download". The download option will download the same zipped archive as from the website. The clone option will download all the extracted code into a folder on your computer using git. If you know git and want to check out the code as a git repository (download the extracted files), use
 
 ~~~ code
 ]$ git clone https://github.com/lesgourg/class_public.git class
