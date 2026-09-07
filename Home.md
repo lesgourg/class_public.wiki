@@ -1,6 +1,6 @@
 Welcome to the CLASS public repository wiki!
 
-This is not the same as the [CLASS webpage](http://class-code.net) nor the [online html documentation](https://lesgourg.github.io/class_webpage/class_public-3.3.0/doc/manual/html/index.html).
+This is not the same as the [CLASS webpage](http://class-code.net) nor the [online html documentation](http://class-code.net/class_public-3.3.0/doc/manual/html/index.html).
 
 ## For simplicity
 
